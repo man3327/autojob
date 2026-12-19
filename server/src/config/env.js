@@ -17,5 +17,10 @@ export const env = {
   clientOrigin: process.env.CLIENT_ORIGIN || "http://localhost:5173",
   openaiApiKey: process.env.OPENAI_API_KEY || "",
   openaiModel: process.env.OPENAI_MODEL || "gpt-4o-mini",
+  redisUrl: process.env.REDIS_URL || "",
+  twilioAccountSid: process.env.TWILIO_ACCOUNT_SID || "",
+  twilioAuthToken: process.env.TWILIO_AUTH_TOKEN || "",
+  twilioWhatsappFrom: process.env.TWILIO_WHATSAPP_FROM || "",
+  enablePuppeteer: process.env.ENABLE_PUPPETEER === "true",
   uploadDir: path.resolve(__dirname, "../../uploads"),
 };

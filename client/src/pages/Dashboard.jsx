@@ -7,8 +7,8 @@ const PHASES = [
   { num: 1, title: "Foundation, Auth & Resume Intelligence", status: "Active" },
   { num: 2, title: "Job Discovery & Matching", status: "Active" },
   { num: 3, title: "Batch Review & Approval", status: "Active" },
-  { num: 4, title: "Application Automation", status: "Next" },
-  { num: 5, title: "Notifications, Queues & Live Updates", status: "Planned" },
+  { num: 4, title: "Application Automation", status: "Active" },
+  { num: 5, title: "Notifications, Queues & Live Updates", status: "Active" },
 ];
 
 export function Dashboard() {
@@ -28,7 +28,7 @@ export function Dashboard() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Welcome, {user?.name}</h1>
-          <p className="page-subtitle">ApplyPilot — 5-Phase Simplified Build (Phase 1 Active)</p>
+          <p className="page-subtitle">ApplyPilot — Complete 5-Phase Intelligent Assistant</p>
         </div>
         <Link to="/resume" className="btn btn-primary">
           {resume ? "Review Resume Profile" : "Upload Resume PDF"}

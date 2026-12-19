@@ -163,7 +163,11 @@ test("Phases 2 & 3 end-to-end: discovery dedupe, matching, batch reject & approv
     await fetch(`${baseUrl}/api/applications`, { headers: { Authorization: `Bearer ${token}` } })
   ).json();
   assert.equal(appsAfter.data.applications.length, 1);
-  assert.equal(appsAfter.data.applications[0].status, "QUEUED");
+  assert.ok(
+    ["QUEUED", "INITIALIZING", "FILLING_FORM", "READY_FOR_FINAL_SUBMISSION"].includes(
+      appsAfter.data.applications[0].status
+    )
+  );
 
   const appId = appsAfter.data.applications[0].id;
   const detailJson = await (
@@ -171,6 +175,9 @@ test("Phases 2 & 3 end-to-end: discovery dedupe, matching, batch reject & approv
       headers: { Authorization: `Bearer ${token}` },
     })
   ).json();
-  assert.equal(detailJson.data.events.length, 1);
+  assert.ok(detailJson.data.events.length >= 1);
   assert.equal(detailJson.data.events[0].toStatus, "QUEUED");
+
+  // Allow in-process background preparation to settle before test teardown
+  await new Promise((r) => setTimeout(r, 200));
 });

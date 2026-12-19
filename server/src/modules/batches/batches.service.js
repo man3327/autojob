@@ -6,6 +6,7 @@ import { ApplicationBatch } from "../../models/ApplicationBatch.js";
 import { ApplicationEvent } from "../../models/ApplicationEvent.js";
 import { Job } from "../../models/Job.js";
 import { Resume } from "../../models/Resume.js";
+import { enqueueApplicationPreparation } from "../../queues/queueManager.js";
 
 const createBatchSchema = z.object({
   name: z.string().trim().min(1).max(100).optional(),
@@ -142,6 +143,10 @@ export async function approveBatch(userId, batchId) {
   batch.approvedAt = now;
   batch.applicationIds = createdAppIds;
   await batch.save();
+
+  for (const appId of createdAppIds) {
+    await enqueueApplicationPreparation(appId, userId);
+  }
 
   return formatBatch(batch);
 }
