@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { MiniChibi } from "../components/PilotMascot.jsx";
 import { useAuth } from "../hooks/useAuth.js";
 
 export function Register() {
@@ -28,10 +29,15 @@ export function Register() {
   return (
     <div className="auth-page">
       <div className="auth-card">
-        <h1 style={{ margin: "0 0 6px", fontSize: "1.5rem" }}>Create your account</h1>
-        <p style={{ margin: "0 0 20px", color: "var(--muted)", fontSize: "0.92rem" }}>
-          Start with Phase 1: upload and review your resume profile
-        </p>
+        <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 14 }}>
+          <MiniChibi variant="cat" />
+          <div>
+            <h1 style={{ margin: 0, fontSize: "1.55rem" }}>Join ApplyPilot!</h1>
+            <p style={{ margin: "2px 0 0", color: "var(--muted)", fontSize: "0.9rem" }}>
+              Let&apos;s set up your friendly job buddy
+            </p>
+          </div>
+        </div>
 
         {error && <div className="alert alert-error">{error}</div>}
 

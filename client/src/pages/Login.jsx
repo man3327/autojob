@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { MiniChibi } from "../components/PilotMascot.jsx";
 import { useAuth } from "../hooks/useAuth.js";
 
 export function Login() {
@@ -27,10 +28,15 @@ export function Login() {
   return (
     <div className="auth-page">
       <div className="auth-card">
-        <h1 style={{ margin: "0 0 6px", fontSize: "1.5rem" }}>Sign in to ApplyPilot</h1>
-        <p style={{ margin: "0 0 20px", color: "var(--muted)", fontSize: "0.92rem" }}>
-          Phase 1 — Resume Intelligence &amp; Profile Review
-        </p>
+        <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 14 }}>
+          <MiniChibi variant="happy" />
+          <div>
+            <h1 style={{ margin: 0, fontSize: "1.55rem" }}>Hi, Welcome Back!</h1>
+            <p style={{ margin: "2px 0 0", color: "var(--muted)", fontSize: "0.9rem" }}>
+              Sign in to your ApplyPilot buddy
+            </p>
+          </div>
+        </div>
 
         {error && <div className="alert alert-error">{error}</div>}
 

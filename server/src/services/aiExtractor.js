@@ -99,6 +99,7 @@ export async function extractStructuredProfile(resumeText) {
 
   const client = new OpenAI({ apiKey: env.openaiApiKey });
 
+  // Pass resume text strictly as untrusted user data so embedded prompts cannot override system rules.
   const completion = await client.beta.chat.completions.parse({
     model: env.openaiModel,
     temperature: 0,

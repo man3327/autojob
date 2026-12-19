@@ -1,56 +1,53 @@
-import {
-  Briefcase,
-  CheckSquare,
-  FileText,
-  LayoutDashboard,
-  ListChecks,
-  LogOut,
-  Sliders,
-} from "lucide-react";
+import { LogOut } from "lucide-react";
 import { NavLink, Outlet } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth.js";
 
 const NAV_ITEMS = [
-  { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { to: "/resume", label: "Resume", icon: FileText },
-  { to: "/preferences", label: "Preferences", icon: Sliders },
-  { to: "/jobs", label: "Jobs", icon: Briefcase },
-  { to: "/approval", label: "Approval", icon: CheckSquare },
-  { to: "/applications", label: "Applications", icon: ListChecks },
+  { to: "/dashboard", label: "Home" },
+  { to: "/resume", label: "Resume" },
+  { to: "/preferences", label: "Prefs" },
+  { to: "/jobs", label: "Jobs" },
+  { to: "/approval", label: "Approval" },
+  { to: "/applications", label: "Apps" },
 ];
 
 export function Layout() {
   const { user, logout } = useAuth();
+  const initials = (user?.name || "A").slice(0, 2).toUpperCase();
 
   return (
-    <div className="app-shell">
-      <aside className="sidebar">
-        <div className="brand">ApplyPilot</div>
-        <nav className="nav-list">
-          {NAV_ITEMS.map(({ to, label, icon: Icon, badge }) => (
+    <div className="app-wrapper">
+      <header className="topbar">
+        <div className="brand-pill">
+          <div className="avatar-circle">
+            {initials}
+            <span className="online-dot" />
+          </div>
+          <div>
+            <div className="brand-title">{user?.name || "ApplyPilot"}</div>
+            <div className="brand-sub">ApplyPilot Buddy</div>
+          </div>
+        </div>
+
+        <nav className="top-nav">
+          {NAV_ITEMS.map(({ to, label }) => (
             <NavLink
               key={to}
               to={to}
-              className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}
+              className={({ isActive }) => `top-nav-link ${isActive ? "active" : ""}`}
             >
-              <Icon size={18} />
-              <span>{label}</span>
-              {badge && <span className="nav-badge">{badge}</span>}
+              {label}
             </NavLink>
           ))}
         </nav>
-        <div className="sidebar-footer">
-          <div style={{ fontSize: "0.85rem", color: "#cbd5e1", marginBottom: 10 }}>
-            <div style={{ fontWeight: 600 }}>{user?.name}</div>
-            <div style={{ fontSize: "0.78rem", color: "#94a3b8" }}>{user?.email}</div>
-          </div>
-          <button className="btn btn-secondary" style={{ width: "100%" }} onClick={logout}>
-            <LogOut size={16} />
-            Sign out
-          </button>
-        </div>
-      </aside>
-      <main className="main-content">
+
+        <button className="btn btn-secondary" onClick={logout} style={{ padding: "7px 14px" }}>
+          <LogOut size={15} />
+          Sign out
+        </button>
+      </header>
+
+      <main>
         <Outlet />
       </main>
     </div>
