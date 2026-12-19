@@ -1,5 +1,7 @@
 node_modules/
 .env
-data/
-uploads/
+server/.env
+server/uploads/
+client/dist/
+logs/
 *.log

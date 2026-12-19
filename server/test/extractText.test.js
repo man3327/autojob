@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { extractTextFromPdf } from "../server/extractText.js";
+import { extractTextFromPdf } from "../src/services/pdfExtractor.js";
 import { buildPdf } from "./pdfFixture.js";
 
 const lines = [

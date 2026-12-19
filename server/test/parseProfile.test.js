@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseProfile, sanitizeProfile } from "../server/parseProfile.js";
+import { parseProfile, sanitizeProfile } from "../src/services/profileParser.js";
 
 const sample = `
 Aarav Sharma

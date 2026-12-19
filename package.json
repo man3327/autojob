@@ -1,22 +1,13 @@
 {
-  "name": "autojob",
-  "version": "0.1.0",
+  "name": "applypilot",
+  "version": "1.0.0",
   "private": true,
-  "type": "module",
-  "description": "Local resume-to-application assistant. Phase 1 reads a resume and saves a profile you can correct.",
+  "description": "ApplyPilot - Simplified 5-phase intelligent job discovery & application assistant",
   "scripts": {
-    "start": "node server/index.js",
-    "test": "node --test"
-  },
-  "engines": {
-    "node": ">=20"
-  },
-  "dependencies": {
-    "express": "^4.22.3",
-    "multer": "^2.5.0",
-    "unpdf": "^3.1.0"
-  },
-  "devDependencies": {
-    "pdfkit": "^0.21.0"
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "start": "npm start --prefix server",
+    "test": "npm test --prefix server"
   }
 }
