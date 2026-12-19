@@ -1,0 +1,22 @@
+{
+  "name": "autojob",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local resume-to-application assistant. Phase 1 reads a resume and saves a profile you can correct.",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "multer": "^2.5.0",
+    "unpdf": "^3.1.0"
+  },
+  "devDependencies": {
+    "pdfkit": "^0.21.0"
+  }
+}

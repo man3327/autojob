@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AutoJob — Resume</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <p class="eyebrow">AutoJob</p>
+        <h1>Read your resume once. Apply later, with you in control.</h1>
+      </div>
+      <ol class="phases" aria-label="Build phases">
+        <li class="active">1 Resume</li>
+        <li>2 Jobs</li>
+        <li>3 Match</li>
+        <li>4 Review</li>
+        <li>5 Apply</li>
+      </ol>
+    </header>
+
+    <main>
+      <section class="card upload-card">
+        <h2>Upload resume</h2>
+        <p class="lede">
+          Drop a text PDF. AutoJob keeps it on this computer, pulls out your name, contact, skills,
+          education, and experience, then waits for you to correct it.
+        </p>
+        <form id="upload-form">
+          <label class="drop" for="resume">
+            <input id="resume" name="resume" type="file" accept="application/pdf,.pdf" />
+            <span id="file-label">Choose a PDF, up to 5 MB</span>
+          </label>
+          <button id="read-button" type="submit">Read resume</button>
+        </form>
+        <p id="status" class="status" role="status"></p>
+        <ul id="warnings" class="warnings"></ul>
+        <details id="raw-wrap" hidden>
+          <summary>Extracted text</summary>
+          <pre id="raw-text"></pre>
+        </details>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Profile</h2>
+          <button id="save-button" type="button">Save profile</button>
+        </div>
+        <form id="profile-form" class="profile">
+          <div class="grid">
+            <label>Name<input name="fullName" required /></label>
+            <label>Email<input name="email" type="email" /></label>
+            <label>Phone<input name="phone" /></label>
+            <label>Location<input name="location" /></label>
+            <label>LinkedIn<input name="linkedin" /></label>
+            <label>GitHub<input name="github" /></label>
+          </div>
+          <label>Summary<textarea name="summary" rows="4"></textarea></label>
+          <label>Skills <span class="hint">comma separated</span><textarea name="skills" rows="3"></textarea></label>
+
+          <div class="block-head">
+            <h3>Education</h3>
+            <button type="button" data-add="education">Add</button>
+          </div>
+          <div id="education" class="blocks"></div>
+
+          <div class="block-head">
+            <h3>Experience</h3>
+            <button type="button" data-add="experience">Add</button>
+          </div>
+          <div id="experience" class="blocks"></div>
+
+          <div class="block-head">
+            <h3>Projects</h3>
+            <button type="button" data-add="projects">Add</button>
+          </div>
+          <div id="projects" class="blocks"></div>
+
+          <label>Certifications <span class="hint">one per line</span><textarea name="certifications" rows="3"></textarea></label>
+        </form>
+      </section>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
