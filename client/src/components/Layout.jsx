@@ -14,9 +14,9 @@ const NAV_ITEMS = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/resume", label: "Resume", icon: FileText },
   { to: "/preferences", label: "Preferences", icon: Sliders },
-  { to: "/jobs", label: "Jobs", icon: Briefcase, badge: "Ph 2" },
-  { to: "/approval", label: "Approval", icon: CheckSquare, badge: "Ph 3" },
-  { to: "/applications", label: "Applications", icon: ListChecks, badge: "Ph 4-5" },
+  { to: "/jobs", label: "Jobs", icon: Briefcase },
+  { to: "/approval", label: "Approval", icon: CheckSquare },
+  { to: "/applications", label: "Applications", icon: ListChecks },
 ];
 
 export function Layout() {

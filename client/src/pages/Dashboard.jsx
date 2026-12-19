@@ -5,9 +5,9 @@ import { apiRequest } from "../services/api.js";
 
 const PHASES = [
   { num: 1, title: "Foundation, Auth & Resume Intelligence", status: "Active" },
-  { num: 2, title: "Job Discovery & Matching", status: "Next" },
-  { num: 3, title: "Batch Review & Approval", status: "Planned" },
-  { num: 4, title: "Application Automation", status: "Planned" },
+  { num: 2, title: "Job Discovery & Matching", status: "Active" },
+  { num: 3, title: "Batch Review & Approval", status: "Active" },
+  { num: 4, title: "Application Automation", status: "Next" },
   { num: 5, title: "Notifications, Queues & Live Updates", status: "Planned" },
 ];
 
@@ -97,14 +97,14 @@ export function Dashboard() {
                 alignItems: "center",
                 padding: "10px 12px",
                 borderRadius: 8,
-                background: p.num === 1 ? "#f0fdfa" : "#f8fafc",
+                background: p.status === "Active" ? "#f0fdfa" : "#f8fafc",
                 border: "1px solid var(--border)",
               }}
             >
               <div>
                 <strong>Phase {p.num}:</strong> {p.title}
               </div>
-              <span className={`badge ${p.num === 1 ? "badge-success" : "badge-muted"}`}>
+              <span className={`badge ${p.status === "Active" ? "badge-success" : "badge-muted"}`}>
                 {p.status}
               </span>
             </div>

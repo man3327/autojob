@@ -3,6 +3,10 @@ import express from "express";
 import { env } from "./config/env.js";
 import { errorHandler, notFound } from "./middleware/errors.js";
 import authRoutes from "./modules/auth/auth.routes.js";
+import applicationsRoutes from "./modules/applications/applications.routes.js";
+import batchesRoutes from "./modules/batches/batches.routes.js";
+import discoveryRoutes from "./modules/discovery/discovery.routes.js";
+import matchingRoutes from "./modules/matching/matching.routes.js";
 import resumesRoutes from "./modules/resumes/resumes.routes.js";
 import usersRoutes from "./modules/users/users.routes.js";
 
@@ -35,6 +39,10 @@ app.get("/api/health", (_req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/users", usersRoutes);
 app.use("/api/resumes", resumesRoutes);
+app.use("/api/discovery", discoveryRoutes);
+app.use("/api/jobs", matchingRoutes);
+app.use("/api/batches", batchesRoutes);
+app.use("/api/applications", applicationsRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
