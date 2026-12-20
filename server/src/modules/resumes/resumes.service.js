@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import mongoose from "mongoose";
 import { AppError } from "../../middleware/errors.js";
@@ -30,13 +31,13 @@ export async function processUploadedResume(userId, file) {
   const resume = await Resume.create({
     userId,
     originalName: file.originalname || "resume.pdf",
-    storageKey: file.filename,
+    storageKey: file.filename || `${crypto.randomUUID()}.pdf`,
     fileSize: file.size,
     parsingStatus: "PROCESSING",
   });
 
   try {
-    const buffer = await fs.readFile(file.path);
+    const buffer = file.buffer || (await fs.readFile(file.path));
     const text = await extractTextFromPdf(buffer);
     const { profile, warnings, source } = await extractStructuredProfile(text);
 

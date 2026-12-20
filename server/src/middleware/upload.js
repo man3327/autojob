@@ -1,24 +1,8 @@
-import crypto from "node:crypto";
-import fs from "node:fs";
-import path from "node:path";
 import multer from "multer";
-import { env } from "../config/env.js";
 import { AppError } from "./errors.js";
 
-fs.mkdirSync(env.uploadDir, { recursive: true });
-
-const storage = multer.diskStorage({
-  destination: (_req, _file, cb) => {
-    fs.mkdirSync(env.uploadDir, { recursive: true });
-    cb(null, env.uploadDir);
-  },
-  filename: (_req, _file, cb) => {
-    cb(null, `${crypto.randomUUID()}.pdf`);
-  },
-});
-
 const upload = multer({
-  storage,
+  storage: multer.memoryStorage(),
   limits: { fileSize: 5 * 1024 * 1024, files: 1 },
   fileFilter: (_req, file, cb) => {
     const isPdfName = (file.originalname || "").toLowerCase().endsWith(".pdf");
