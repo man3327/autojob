@@ -8,8 +8,6 @@ router.use(protect);
 router.post("/save", applicationsController.save);
 router.get("/", applicationsController.list);
 router.get("/:id", applicationsController.detail);
-router.post("/:id/prepare", applicationsController.prepare);
 router.post("/:id/confirm-submit", applicationsController.confirmSubmit);
-router.post("/:id/verification", applicationsController.verification);
 
 export default router;

@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import mongoose from "mongoose";
 import { AppError } from "../../middleware/errors.js";
 import { Application } from "../../models/Application.js";
@@ -9,9 +10,7 @@ function formatApplication(app) {
   return {
     id: app._id.toString(),
     status: app.status,
-    batchId: app.batchId?.toString(),
     resumeId: app.resumeId?.toString(),
-    approval: app.approval,
     submittedAt: app.submittedAt,
     result: app.result,
     createdAt: app.createdAt,
@@ -58,7 +57,6 @@ export async function saveJobsToApplications(userId, jobIds = []) {
         jobId: job._id,
         resumeId: resume._id,
         status: "READY_FOR_FINAL_SUBMISSION",
-        approval: { approvedBy: userId, approvedAt: now },
         result: { message: "Direct application form link saved." },
       });
 
@@ -79,9 +77,7 @@ export async function saveJobsToApplications(userId, jobIds = []) {
 }
 
 export async function listUserApplications(userId) {
-  const apps = await Application.find({ userId })
-    .populate("jobId")
-    .sort({ createdAt: -1 });
+  const apps = await Application.find({ userId }).populate("jobId").sort({ createdAt: -1 });
   return apps.map(formatApplication);
 }
 
@@ -108,4 +104,40 @@ export async function getApplicationDetail(userId, applicationId) {
       createdAt: e.createdAt,
     })),
   };
+}
+
+export async function markApplicationApplied(userId, applicationId) {
+  if (!mongoose.isValidObjectId(applicationId)) {
+    throw new AppError("Invalid application ID.", 400, "INVALID_ID");
+  }
+
+  const app = await Application.findOne({ _id: applicationId, userId }).populate("jobId");
+  if (!app) {
+    throw new AppError("Application not found.", 404, "NOT_FOUND");
+  }
+
+  // Idempotent: repeated clicks keep the original confirmation reference
+  if (app.status === "SUBMITTED") {
+    return getApplicationDetail(userId, applicationId);
+  }
+
+  const ref = `AP-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
+  const prevStatus = app.status;
+  app.status = "SUBMITTED";
+  app.submittedAt = new Date();
+  app.result = {
+    confirmationRef: ref,
+    message: `Marked as applied for ${app.jobId?.title || "job"} at ${app.jobId?.company || "company"}.`,
+  };
+  await app.save();
+
+  await ApplicationEvent.create({
+    applicationId: app._id,
+    actor: "user",
+    fromStatus: prevStatus,
+    toStatus: "SUBMITTED",
+    message: `Marked as applied (Ref: ${ref}).`,
+  });
+
+  return getApplicationDetail(userId, applicationId);
 }
