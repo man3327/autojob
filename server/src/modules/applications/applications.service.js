@@ -2,6 +2,8 @@ import mongoose from "mongoose";
 import { AppError } from "../../middleware/errors.js";
 import { Application } from "../../models/Application.js";
 import { ApplicationEvent } from "../../models/ApplicationEvent.js";
+import { Job } from "../../models/Job.js";
+import { Resume } from "../../models/Resume.js";
 
 function formatApplication(app) {
   return {
@@ -25,6 +27,55 @@ function formatApplication(app) {
         }
       : null,
   };
+}
+
+export async function saveJobsToApplications(userId, jobIds = []) {
+  const validIds = (Array.isArray(jobIds) ? jobIds : []).filter((id) =>
+    mongoose.isValidObjectId(id)
+  );
+  if (validIds.length === 0) {
+    throw new AppError("Select at least one valid job.", 400, "VALIDATION_ERROR");
+  }
+
+  const resume = await Resume.findOne({ userId }).sort({ createdAt: -1 });
+  if (!resume) {
+    throw new AppError("Upload your resume first before saving jobs.", 400, "NO_RESUME");
+  }
+
+  const jobs = await Job.find({ _id: { $in: validIds }, status: "ACTIVE" });
+  if (jobs.length === 0) {
+    throw new AppError("No active jobs found for the selected IDs.", 404, "NOT_FOUND");
+  }
+
+  const now = new Date();
+  const saved = [];
+
+  for (const job of jobs) {
+    let app = await Application.findOne({ userId, jobId: job._id });
+    if (!app) {
+      app = await Application.create({
+        userId,
+        jobId: job._id,
+        resumeId: resume._id,
+        status: "READY_FOR_FINAL_SUBMISSION",
+        approval: { approvedBy: userId, approvedAt: now },
+        result: { message: "Direct application form link saved." },
+      });
+
+      await ApplicationEvent.create({
+        applicationId: app._id,
+        actor: "user",
+        fromStatus: "DISCOVERED",
+        toStatus: "READY_FOR_FINAL_SUBMISSION",
+        message: "Saved application form link from Jobs.",
+        createdAt: now,
+      });
+    }
+    await app.populate("jobId");
+    saved.push(formatApplication(app));
+  }
+
+  return saved;
 }
 
 export async function listUserApplications(userId) {

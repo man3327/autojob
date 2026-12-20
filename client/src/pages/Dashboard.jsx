@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Briefcase, CheckCircle2, ChevronRight, FileText, Sliders, Sparkles } from "lucide-react";
+import { Briefcase, ChevronRight, FileText, Sliders, Sparkles } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { HeroMascot, MiniChibi } from "../components/PilotMascot.jsx";
 import { useAuth } from "../hooks/useAuth.js";
@@ -128,7 +128,6 @@ export function Dashboard() {
               <Link to="/resume" title="Resume"><FileText size={18} /></Link>
               <Link to="/preferences" title="Preferences"><Sliders size={18} /></Link>
               <Link to="/jobs" title="Jobs"><Briefcase size={18} /></Link>
-              <Link to="/approval" title="Approval"><CheckCircle2 size={18} /></Link>
             </div>
           </div>
         </div>
@@ -146,9 +145,9 @@ export function Dashboard() {
               <div style={{ fontWeight: 800, fontSize: "0.95rem" }}>Discover Jobs</div>
             </div>
 
-            <div className="tile-card" onClick={() => navigate("/approval")}>
-              <Briefcase size={38} color="#5a799c" />
-              <div style={{ fontWeight: 800, fontSize: "0.95rem" }}>Batch Approval</div>
+            <div className="tile-card" onClick={() => navigate("/preferences")}>
+              <Sliders size={38} color="#5a799c" />
+              <div style={{ fontWeight: 800, fontSize: "0.95rem" }}>Preferences</div>
             </div>
 
             <div className="tile-card slate" onClick={() => navigate("/applications")}>

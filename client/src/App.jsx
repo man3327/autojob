@@ -3,7 +3,6 @@ import { Layout } from "./components/Layout.jsx";
 import { ProtectedRoute } from "./components/ProtectedRoute.jsx";
 import { AuthProvider } from "./context/AuthContext.jsx";
 import { Applications } from "./pages/Applications.jsx";
-import { Approval } from "./pages/Approval.jsx";
 import { Dashboard } from "./pages/Dashboard.jsx";
 import { Jobs } from "./pages/Jobs.jsx";
 import { Login } from "./pages/Login.jsx";
@@ -24,7 +23,6 @@ export default function App() {
               <Route path="/resume" element={<Resume />} />
               <Route path="/preferences" element={<Preferences />} />
               <Route path="/jobs" element={<Jobs />} />
-              <Route path="/approval" element={<Approval />} />
               <Route path="/applications" element={<Applications />} />
             </Route>
           </Route>

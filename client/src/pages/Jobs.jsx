@@ -10,10 +10,9 @@ export function Jobs() {
   const [matches, setMatches] = useState([]);
   const [allJobs, setAllJobs] = useState([]);
   const [selectedIds, setSelectedIds] = useState([]);
-  const [batchName, setBatchName] = useState("");
   const [loading, setLoading] = useState(true);
   const [discovering, setDiscovering] = useState(false);
-  const [creatingBatch, setCreatingBatch] = useState(false);
+  const [savingApps, setSavingApps] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
 
@@ -71,23 +70,20 @@ export function Jobs() {
     );
   }
 
-  async function handleCreateBatch() {
-    if (selectedIds.length === 0) return;
-    setCreatingBatch(true);
+  async function handleSaveToApps(jobIdsToSave = selectedIds) {
+    if (jobIdsToSave.length === 0) return;
+    setSavingApps(true);
     setError("");
     try {
-      await apiRequest("/batches", {
+      await apiRequest("/applications/save", {
         method: "POST",
-        body: JSON.stringify({
-          name: batchName.trim() || undefined,
-          jobIds: selectedIds,
-        }),
+        body: JSON.stringify({ jobIds: jobIdsToSave }),
       });
-      navigate("/approval");
+      navigate("/applications");
     } catch (err) {
       setError(err.message);
     } finally {
-      setCreatingBatch(false);
+      setSavingApps(false);
     }
   }
 
@@ -101,9 +97,9 @@ export function Jobs() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Jobs &amp; Matching</h1>
-          <p className="page-subtitle">
-            Discover jobs from permitted sources, inspect match scores, and send selections to Batch Approval.
-          </p>
+        <p className="page-subtitle">
+          Discover jobs from free portals, check your match score, and save application links to Apps.
+        </p>
         </div>
       </div>
 
@@ -160,23 +156,13 @@ export function Jobs() {
         </div>
 
         {selectedIds.length > 0 && (
-          <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-            <input
-              style={{ width: 200 }}
-              placeholder="Optional batch name"
-              value={batchName}
-              onChange={(e) => setBatchName(e.target.value)}
-            />
-            <button
-              className="btn btn-primary"
-              disabled={creatingBatch}
-              onClick={handleCreateBatch}
-            >
-              {creatingBatch
-                ? "Creating..."
-                : `Create Approval Batch (${selectedIds.length})`}
-            </button>
-          </div>
+          <button
+            className="btn btn-primary"
+            disabled={savingApps}
+            onClick={() => handleSaveToApps(selectedIds)}
+          >
+            {savingApps ? "Saving..." : `Save to Apps (${selectedIds.length})`}
+          </button>
         )}
       </div>
 
@@ -212,6 +198,15 @@ export function Jobs() {
                 </label>
 
                 <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    disabled={savingApps}
+                    onClick={() => handleSaveToApps([item.id])}
+                    style={{ padding: "6px 12px", fontSize: "0.82rem" }}
+                  >
+                    + Save to Apps
+                  </button>
                   {item.applicationUrl && (
                     <a
                       href={item.applicationUrl}

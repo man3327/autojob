@@ -7,7 +7,6 @@ const NAV_ITEMS = [
   { to: "/resume", label: "Resume" },
   { to: "/preferences", label: "Prefs" },
   { to: "/jobs", label: "Jobs" },
-  { to: "/approval", label: "Approval" },
   { to: "/applications", label: "Apps" },
 ];
 

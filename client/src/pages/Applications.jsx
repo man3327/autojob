@@ -85,7 +85,7 @@ export function Applications() {
         <div className="card">Loading your shortlisted application links...</div>
       ) : applications.length === 0 ? (
         <div className="card">
-          No application links yet. Go to <Link to="/jobs" style={{ color: "var(--slate)", fontWeight: 800 }}>Jobs</Link>, select matching roles, and approve your batch!
+          No application links yet. Go to <Link to="/jobs" style={{ color: "var(--slate)", fontWeight: 800 }}>Jobs</Link> and save matching roles to see their direct application links here!
         </div>
       ) : (
         applications.map((app) => (
