@@ -4,7 +4,7 @@ import { apiRequest } from "../services/api.js";
 
 export function Jobs() {
   const navigate = useNavigate();
-  const [source, setSource] = useState("demo");
+  const [source, setSource] = useState("all");
   const [boardToken, setBoardToken] = useState("");
   const [viewMode, setViewMode] = useState("matches");
   const [matches, setMatches] = useState([]);
@@ -116,20 +116,25 @@ export function Jobs() {
           <div className="form-group" style={{ marginBottom: 0 }}>
             <label>Source Adapter</label>
             <select value={source} onChange={(e) => setSource(e.target.value)}>
-              <option value="demo">Demo Sample Jobs (Offline-safe)</option>
+              <option value="all">All Free Portals (Remotive + Arbeitnow + Demo)</option>
+              <option value="remotive">Remotive Remote Jobs API</option>
+              <option value="arbeitnow">Arbeitnow Tech Jobs API</option>
               <option value="greenhouse">Greenhouse Public Board API</option>
               <option value="lever">Lever Public Postings API</option>
+              <option value="demo">Demo Sample Jobs (Offline-safe)</option>
             </select>
           </div>
           <div className="form-group" style={{ marginBottom: 0 }}>
             <label>
-              {source === "demo" ? "Board / Company (not needed for demo)" : "Board Token / Company Slug"}
+              {source === "greenhouse" || source === "lever"
+                ? "Board Token / Company Slug"
+                : "Board / Company (not needed)"}
             </label>
             <input
-              disabled={source === "demo"}
+              disabled={source !== "greenhouse" && source !== "lever"}
               value={boardToken}
               onChange={(e) => setBoardToken(e.target.value)}
-              placeholder={source === "greenhouse" ? "e.g. stripe" : "e.g. netflix"}
+              placeholder={source === "greenhouse" ? "e.g. stripe" : source === "lever" ? "e.g. netflix" : "Auto-fetched"}
             />
           </div>
           <button className="btn btn-primary" disabled={discovering}>
@@ -206,20 +211,33 @@ export function Jobs() {
                   </div>
                 </label>
 
-                {item.match && (
-                  <span
-                    className={`badge ${
-                      item.match.score >= 70
-                        ? "badge-success"
-                        : item.match.score >= 45
-                          ? "badge-warning"
-                          : "badge-muted"
-                    }`}
-                    style={{ fontSize: "0.9rem", padding: "5px 12px" }}
-                  >
-                    {item.match.score}% Match
-                  </span>
-                )}
+                <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+                  {item.applicationUrl && (
+                    <a
+                      href={item.applicationUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn-secondary"
+                      style={{ padding: "6px 12px", fontSize: "0.82rem" }}
+                    >
+                      Apply Form &nearr;
+                    </a>
+                  )}
+                  {item.match && (
+                    <span
+                      className={`badge ${
+                        item.match.score >= 70
+                          ? "badge-success"
+                          : item.match.score >= 45
+                            ? "badge-warning"
+                            : "badge-muted"
+                      }`}
+                      style={{ fontSize: "0.9rem", padding: "5px 12px" }}
+                    >
+                      {item.match.score}% Match
+                    </span>
+                  )}
+                </div>
               </div>
 
               {item.match && (

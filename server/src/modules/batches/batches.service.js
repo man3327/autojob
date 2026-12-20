@@ -6,7 +6,6 @@ import { ApplicationBatch } from "../../models/ApplicationBatch.js";
 import { ApplicationEvent } from "../../models/ApplicationEvent.js";
 import { Job } from "../../models/Job.js";
 import { Resume } from "../../models/Resume.js";
-import { enqueueApplicationPreparation } from "../../queues/queueManager.js";
 
 const createBatchSchema = z.object({
   name: z.string().trim().min(1).max(100).optional(),
@@ -120,10 +119,13 @@ export async function approveBatch(userId, batchId) {
       jobId: job._id,
       resumeId: batch.resumeId,
       batchId: batch._id,
-      status: "QUEUED",
+      status: "READY_FOR_FINAL_SUBMISSION",
       approval: {
         approvedBy: userId,
         approvedAt: now,
+      },
+      result: {
+        message: "Direct application form link ready.",
       },
     });
 
@@ -131,8 +133,8 @@ export async function approveBatch(userId, batchId) {
       applicationId: app._id,
       actor: "user",
       fromStatus: "PENDING_APPROVAL",
-      toStatus: "QUEUED",
-      message: `Batch "${batch.name}" approved for preparation.`,
+      toStatus: "READY_FOR_FINAL_SUBMISSION",
+      message: `Batch "${batch.name}" approved — direct application form link ready.`,
       createdAt: now,
     });
 
@@ -143,10 +145,6 @@ export async function approveBatch(userId, batchId) {
   batch.approvedAt = now;
   batch.applicationIds = createdAppIds;
   await batch.save();
-
-  for (const appId of createdAppIds) {
-    await enqueueApplicationPreparation(appId, userId);
-  }
 
   return formatBatch(batch);
 }

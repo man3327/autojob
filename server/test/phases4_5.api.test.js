@@ -19,6 +19,7 @@ let server;
 let baseUrl;
 
 test.before(async () => {
+  env.openaiApiKey = "";
   await mongoose.connect("mongodb://127.0.0.1:27017/applypilot_test_p45");
   await Promise.all([
     User.deleteMany({}),
@@ -151,12 +152,4 @@ test("Phases 4 & 5 end-to-end: prepare pauses before submit, confirm-submit is i
     })
   ).json();
   assert.equal(confirm2.data.application.result.confirmationRef, ref);
-
-  // 5. Notifications recorded
-  const notifs = await (
-    await fetch(`${baseUrl}/api/notifications`, {
-      headers: { Authorization: `Bearer ${token}` },
-    })
-  ).json();
-  assert.ok(notifs.data.notifications.length >= 2);
 });

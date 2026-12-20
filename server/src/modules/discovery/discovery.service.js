@@ -1,22 +1,28 @@
 import { AppError } from "../../middleware/errors.js";
 import { Job } from "../../models/Job.js";
+import { arbeitnowAdapter } from "./adapters/arbeitnow.adapter.js";
 import { demoAdapter } from "./adapters/demo.adapter.js";
 import { greenhouseAdapter } from "./adapters/greenhouse.adapter.js";
 import { leverAdapter } from "./adapters/lever.adapter.js";
+import { remotiveAdapter } from "./adapters/remotive.adapter.js";
 
 const ADAPTERS = {
   demo: demoAdapter,
+  remotive: remotiveAdapter,
+  arbeitnow: arbeitnowAdapter,
   greenhouse: greenhouseAdapter,
   lever: leverAdapter,
 };
 
-export async function runDiscovery({ source = "demo", boardToken = "", limit = 25 } = {}) {
+export async function runDiscovery({ source = "all", boardToken = "", limit = 20 } = {}) {
   const selectedKeys =
-    source === "all" ? Object.keys(ADAPTERS) : [source].filter((k) => ADAPTERS[k]);
+    source === "all"
+      ? ["remotive", "arbeitnow", "demo"]
+      : [source].filter((k) => ADAPTERS[k]);
 
   if (selectedKeys.length === 0) {
     throw new AppError(
-      `Unsupported discovery source "${source}". Use demo, greenhouse, lever, or all.`,
+      `Unsupported discovery source "${source}". Use all, remotive, arbeitnow, greenhouse, lever, or demo.`,
       400,
       "INVALID_SOURCE"
     );

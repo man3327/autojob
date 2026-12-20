@@ -16,6 +16,7 @@ export const env = {
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || "7d",
   clientOrigin: process.env.CLIENT_ORIGIN || "http://localhost:5173",
   openaiApiKey: process.env.OPENAI_API_KEY || "",
+  openaiBaseUrl: process.env.OPENAI_BASE_URL || "",
   openaiModel: process.env.OPENAI_MODEL || "gpt-4o-mini",
   redisUrl: process.env.REDIS_URL || "",
   twilioAccountSid: process.env.TWILIO_ACCOUNT_SID || "",

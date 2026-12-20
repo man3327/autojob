@@ -1,4 +1,6 @@
 import crypto from "node:crypto";
+import path from "node:path";
+import { env } from "../config/env.js";
 import { AppError } from "../middleware/errors.js";
 import { Application } from "../models/Application.js";
 import { ApplicationEvent } from "../models/ApplicationEvent.js";
@@ -6,7 +8,7 @@ import { AutomationTask } from "../models/AutomationTask.js";
 import { Resume } from "../models/Resume.js";
 import { notifyUser } from "../modules/notifications/notifications.service.js";
 import { emitToUser } from "../sockets/socket.js";
-import { fillPermittedForm } from "./adapters/permittedForm.adapter.js";
+import { fillPermittedForm, submitPermittedForm } from "./adapters/permittedForm.adapter.js";
 import { mapProfileToFormFields } from "./formMapper.js";
 
 async function recordTransition(app, fromStatus, toStatus, actor, message) {
@@ -81,6 +83,7 @@ export async function prepareApplication(applicationId, userId) {
     );
 
     const mappedFields = mapProfileToFormFields(resume.extractedProfile);
+    const resumePath = resume.storageKey ? path.join(env.uploadDir, resume.storageKey) : "";
     await recordTransition(
       app,
       "INITIALIZING",
@@ -89,7 +92,7 @@ export async function prepareApplication(applicationId, userId) {
       "Mapping reviewed profile fields to application form."
     );
 
-    const outcome = await fillPermittedForm({ job: app.jobId, mappedFields });
+    const outcome = await fillPermittedForm({ job: app.jobId, mappedFields, resumePath });
 
     claimed.checkpoint = {
       mappedFields,
@@ -161,9 +164,9 @@ export async function confirmFinalSubmit(applicationId, userId) {
     return app;
   }
 
-  if (app.status !== "READY_FOR_FINAL_SUBMISSION") {
+  if (!["READY_FOR_FINAL_SUBMISSION", "QUEUED", "MANUAL_ACTION"].includes(app.status)) {
     throw new AppError(
-      `Application must be READY_FOR_FINAL_SUBMISSION before confirming (current: ${app.status}).`,
+      `Application cannot be marked as applied from status ${app.status}.`,
       400,
       "INVALID_STATE"
     );
@@ -174,27 +177,20 @@ export async function confirmFinalSubmit(applicationId, userId) {
   app.submittedAt = now;
   app.result = {
     confirmationRef: ref,
-    message: `Submission confirmed by user for ${app.jobId.title}.`,
+    message: `Marked as applied for ${app.jobId.title} at ${app.jobId.company}.`,
   };
 
   await recordTransition(
     app,
-    "READY_FOR_FINAL_SUBMISSION",
+    app.status,
     "SUBMITTED",
     "user",
-    `Final submission confirmed (Ref: ${ref}).`
+    `Marked as applied (Ref: ${ref}).`
   );
 
   emitToUser(app.userId, "application:submitted", {
     applicationId: app._id.toString(),
     confirmationRef: ref,
-  });
-
-  await notifyUser({
-    userId: app.userId,
-    applicationId: app._id,
-    type: "SUBMITTED",
-    message: `Application submitted for ${app.jobId.title} at ${app.jobId.company} (Ref: ${ref}).`,
   });
 
   return app;

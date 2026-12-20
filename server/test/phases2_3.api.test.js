@@ -18,6 +18,7 @@ let server;
 let baseUrl;
 
 test.before(async () => {
+  env.openaiApiKey = "";
   await mongoose.connect("mongodb://127.0.0.1:27017/applypilot_test_p23");
   await Promise.all([
     User.deleteMany({}),
@@ -176,7 +177,7 @@ test("Phases 2 & 3 end-to-end: discovery dedupe, matching, batch reject & approv
     })
   ).json();
   assert.ok(detailJson.data.events.length >= 1);
-  assert.equal(detailJson.data.events[0].toStatus, "QUEUED");
+  assert.equal(detailJson.data.events[0].toStatus, "READY_FOR_FINAL_SUBMISSION");
 
   // Allow in-process background preparation to settle before test teardown
   await new Promise((r) => setTimeout(r, 200));

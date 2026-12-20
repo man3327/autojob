@@ -13,6 +13,7 @@ let server;
 let baseUrl;
 
 test.before(async () => {
+  env.openaiApiKey = "";
   await mongoose.connect("mongodb://127.0.0.1:27017/applypilot_test");
   await User.deleteMany({});
   await Resume.deleteMany({});
