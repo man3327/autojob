@@ -45,7 +45,7 @@ export function Preferences() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Job Preferences</h1>
-          <p className="page-subtitle">Used in Phase 2 to filter and rank discovered jobs.</p>
+          <p className="page-subtitle">Used to filter and rank discovered jobs and internships.</p>
         </div>
       </div>
 

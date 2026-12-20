@@ -101,26 +101,13 @@ export function Dashboard() {
           </div>
 
           <div className="pill-dock">
-            <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
-              {[1, 2, 3, 4, 5].map((p) => (
-                <span
-                  key={p}
-                  title={`Phase ${p} Active`}
-                  style={{
-                    width: 26,
-                    height: 26,
-                    borderRadius: "50%",
-                    background: "var(--slate-soft)",
-                    color: "var(--slate-dark)",
-                    fontSize: "0.75rem",
-                    fontWeight: 800,
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    border: "2px solid #4ade80",
-                  }}
-                >
-                  P{p}
+            <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
+              {(resume?.extractedProfile?.skills?.length
+                ? resume.extractedProfile.skills.slice(0, 3)
+                : ["Upload Resume", "Match Jobs", "Apply"]
+              ).map((tag) => (
+                <span key={tag} className="badge badge-muted">
+                  {tag}
                 </span>
               ))}
             </div>
@@ -173,7 +160,7 @@ export function Dashboard() {
           </div>
 
           <div className="pill-footer">
-            <span>ApplyPilot · All 5 Phases Ready</span>
+            <span>ApplyPilot · Job &amp; Internship Finder</span>
             <div className="three-dots">
               <span /><span /><span />
             </div>
