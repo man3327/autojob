@@ -113,7 +113,7 @@ export function Applications() {
                     rel="noreferrer"
                     className="btn btn-primary"
                   >
-                    Open Application Form &nearr;
+                    Open Application Form ↗
                   </a>
                 )}
 

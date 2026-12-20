@@ -215,7 +215,7 @@ export function Jobs() {
                       className="btn btn-secondary"
                       style={{ padding: "6px 12px", fontSize: "0.82rem" }}
                     >
-                      Apply Form &nearr;
+                      Apply Form ↗
                     </a>
                   )}
                   {item.match && (
